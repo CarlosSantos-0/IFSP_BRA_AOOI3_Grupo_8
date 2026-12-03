@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="utf-8">
+<title>AOOI3_EspecificacaoFuncional_FiGer</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.1.10/require.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/2.0.3/jquery.min.js"></script>
+<style type="text/css">
+    /*! Twitter Bootstrap v3.3.7 */
+    html { font-family: sans-serif; -ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%; }
+    body { margin: 0; font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 13px; line-height: 1.42857143; color: #000; background-color: #fff; padding: 20px;}
+    table { border-collapse: collapse; border-spacing: 0; width: 100%; max-width: 100%; margin-bottom: 18px; background-color: transparent; }
+    th { text-align: left; }
+    .table > thead > tr > th, .table > tbody > tr > th, .table > tfoot > tr > th, .table > thead > tr > td, .table > tbody > tr > td, .table > tfoot > tr > td { padding: 8px; line-height: 1.42857143; vertical-align: top; border-top: 1px solid #ddd; }
+    .table > thead > tr > th { vertical-align: bottom; border-bottom: 2px solid #ddd; background-color: #f9f9f9;}
+    .table-bordered { border: 1px solid #ddd; }
+    .table-bordered > thead > tr > th, .table-bordered > tbody > tr > th, .table-bordered > tfoot > tr > th, .table-bordered > thead > tr > td, .table-bordered > tbody > tr > td, .table-bordered > tfoot > tr > td { border: 1px solid #ddd; }
+    .table-striped > tbody > tr:nth-of-type(odd) { background-color: #f9f9f9; }
+    h1, h2, h3 { font-family: inherit; font-weight: 500; line-height: 1.1; color: inherit; }
+    h1 { font-size: 33px; margin-top: 18px; margin-bottom: 9px; }
+    h2 { font-size: 27px; margin-top: 18px; margin-bottom: 9px; border-bottom: 1px solid #eeeeee; padding-bottom: 8px;}
+    h3 { font-size: 23px; margin-top: 18px; margin-bottom: 9px; }
+    hr { margin-top: 18px; margin-bottom: 18px; border: 0; border-top: 1px solid #eeeeee; }
+    .container { margin-right: auto; margin-left: auto; padding-left: 15px; padding-right: 15px; max-width: 940px; }
+    .text-center { text-align: center; }
+</style>
+</head>
+<body>
+  <div class="container">
+
+    <h1>FiGer - Sistema de Gestão Financeira</h1>
+    <p><strong>Projeto:</strong> FiGer - Plataforma de gestão financeira dinâmica<br>
+    <strong>Equipe:</strong> Camily Beatriz, Carlos Eduardo, Gabriela Cavenatti, Matheus Casaro, Jônatas Junio</p>
+    <hr>
+
+    <!-- UC01 -->
+    <h2>ESPECIFICAÇÃO FUNCIONAL</h2>
+    <h3>UC01 - Gerenciar Conta de Usuário</h3>
+
+    <table class="table table-bordered table-striped">
+      <thead>
+        <tr>
+          <th style="text-align:left">Nome Completo</th>
+          <th style="text-align:center">Data Criação</th>
+          <th style="text-align:center">Data Revisão</th>
+          <th style="text-align:left">Descrição</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td style="text-align:left">Equipe FiGer</td>
+          <td style="text-align:center">10-11-2023</td>
+          <td style="text-align:center">10-11-2023</td>
+          <td style="text-align:left">Adequação do modelo de fluxos e passos para UC01.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>Descrição Resumida do Caso de Uso</h3>
+    <p>Este caso de uso tem por objetivo descrever as funcionalidades pertinentes ao gerenciamento da conta do usuário no sistema FiGer, tendo como fluxo central o Cadastro da Conta, e como fluxos alternativos e ramificações as operações de Login, Recuperação de Senha e Exclusão Definitiva de Conta e Dados.</p>
+
+    <table class="table table-bordered">
+      <tbody>
+        <tr>
+          <td style="text-align:left; width: 20%;"><strong>Atores</strong></td>
+          <td style="text-align:left">Usuário</td>
+        </tr>
+        <tr>
+          <td style="text-align:left"><strong>Pré-Condição</strong></td>
+          <td style="text-align:left">O Usuário deve ter acesso à internet e acessar a página inicial da plataforma FiGer.</td>
+        </tr>
+        <tr>
+          <td style="text-align:left"><strong>Fluxo Principal</strong></td>
+          <td style="text-align:left">
+            <strong>P01.</strong> O Usuário acessa a página inicial do sistema e seleciona a opção de criar uma nova conta.<br>
+            <strong>P02.</strong> O Sistema apresenta a Interface de Cadastro solicitando os dados do Usuário (nome, e-mail, senha).<br>
+            <strong>P03.</strong> O Usuário preenche os dados e solicita a criação da conta.<br>
+            <strong>P04.</strong> O Sistema aciona o caso de uso incluído "Cadastrar conta", valida as informações e registra o usuário na base de dados.<br>
+            <strong>P05.</strong> O Sistema exibe a mensagem de sucesso MSG001.<br>
+            <strong>P06.</strong> O caso de uso termina.
+          </td>
+        </tr>
+        <tr>
+          <td style="text-align:left"><strong>Fluxo Alternativos</strong></td>
+          <td style="text-align:left">
+            <strong>A01 [P01] Realizar Login</strong><br>
+            1. O Usuário seleciona a opção de realizar login.<br>
+            2. O Sistema apresenta a interface de autenticação solicitando e-mail e senha.<br>
+            3. O Usuário informa suas credenciais de acesso.<br>
+            4. O Sistema aciona o caso de uso incluído "Validar credenciais".<br>
+            5. O Sistema autentica o Usuário e o redireciona ao Dashboard (UC04).<br>
+            6. O caso de uso termina.<br><br>
+
+            <strong>A02 [A01.2] Recuperar Senha</strong><br>
+            1. O Usuário seleciona a opção de recuperar senha (Extensão).<br>
+            2. O Sistema solicita o e-mail vinculado à conta.<br>
+            3. O Usuário informa o e-mail.<br>
+            4. O Sistema aciona o caso de uso incluído "Enviar instruções de recuperação".<br>
+            5. O Sistema exibe a MSG002.<br>
+            6. O caso de uso retorna ao passo [A01.2].<br><br>
+
+            <strong>A03 [P06] Excluir conta e dados definitivamente</strong><br>
+            1. O Usuário, previamente autenticado, acessa as configurações e seleciona a opção de exclusão de conta (Extensão).<br>
+            2. O Sistema aciona o caso de uso incluído "Confirmar exclusão" exibindo a MSG003.<br>
+            3. O Usuário confirma a exclusão através da interface.<br>
+            4. O Sistema remove todos os registros do Usuário e exibe a MSG004.<br>
+            5. O caso de uso termina (Usuário deslogado).
+          </td>
+        </tr>
+        <tr>
+          <td style="text-align:left"><strong>Exceções</strong></td>
+          <td style="text-align:left">
+            <strong>E01 [P04] – E-mail já cadastrado</strong><br>
+            1. O Sistema identifica que o e-mail informado já existe na base e exibe a MSG005.<br>
+            2. Retorna ao passo [P02].<br><br>
+            
+            <strong>E02 [A01.4] – Credenciais inválidas</strong><br>
+            1. O Sistema não consegue validar as credenciais (e-mail ou senha incorretos) e exibe a MSG006.<br>
+            2. Retorna ao passo [A01.2].<br><br>
+            
+            <strong>E03 [P03] – Ausência de dados obrigatórios no cadastro</strong><br>
+            1. O Sistema exibe a MSG007.<br>
+            2. Retorna ao passo [P02].
+          </td>
+        </tr>
+        <tr>
+          <td style="text-align:left"><strong>Pós-Condição</strong></td>
+          <td style="text-align:left">Conta do usuário criada, acessada, recuperada ou excluída no banco de dados.</td>
+        </tr>
+        <tr>
+          <td style="text-align:left"><strong>Requisitos</strong></td>
+          <td style="text-align:left">RF1, RNF-SEG02, RNF-SEG04</td>
+        </tr>
+        <tr>
+          <td style="text-align:left"><strong>Casos de Uso Incluídos</strong></td>
+          <td style="text-align:left">Cadastrar conta, Realizar login, Validar credenciais, Enviar instruções de recuperação, Confirmar exclusão</td>
+        </tr>
+        <tr>
+          <td style="text-align:left"><strong>Casos de Uso Estendidos</strong></td>
+          <td style="text-align:left">Recuperar senha, Excluir conta e dados definitivamente</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <hr>
+
+    <!-- UC02 -->
+    <h2>ESPECIFICAÇÃO FUNCIONAL</h2>
+    <h3>UC02 - Gerenciar Movimentações Financeiras</h3>
+
+    <table class="table table-bordered">
+      <tbody>
+        <tr>
+          <td style="text-align:left; width: 20%;"><strong>Atores</strong></td>
+          <td style="text-align:left">Usuário</td>
+        </tr>
+        <tr>
+          <td style="text-align:left"><strong>Pré-Condição</strong></td>
+          <td style="text-align:left">O Usuário deve estar devidamente autenticado e logado no sistema.</td>
+        </tr>
+        <tr>
+          <td style="text-align:left"><strong>Fluxo Principal</strong></td>
+          <td style="text-align:left">
+            <strong>P01.</strong> O Usuário acessa o módulo de Movimentações Financeiras.<br>
+            <strong>P02.</strong> O Sistema apresenta a interface listando as movimentações já registradas.<br>
+            <strong>P03.</strong> O Sistema exibe as opções de criar, editar ou excluir movimentações.<br>
+            <strong>P04.</strong> O Usuário escolhe navegar, realizar outra operação do fluxo alternativo ou sair da tela.<br>
+            <strong>P05.</strong> O caso de uso termina.
+          </td>
+        </tr>
+        <tr>
+          <td style="text-align:left"><strong>Fluxo Alternativos</strong></td>
+          <td style="text-align:left">
+            <strong>A01 [P04] Criar movimentação</strong><br>
+            1. O Usuário seleciona a opção de incluir movimentação.<br>
+            2. O Sistema apresenta o formulário de movimentação solicitando valor, data, tipo (entrada/saída) e descrição.<br>
+            3. O Usuário preenche os dados e salva.<br>
+            4. O Sistema aciona o caso de uso incluído "Criar movimentação", registra os dados e exibe MSG008.<br>
+            5. O caso de uso retorna ao passo [P02].<br><br>
+
+            <strong>A02 [P04] Editar movimentação</strong><br>
+            1. O Usuário seleciona uma movimentação existente e clica em editar.<br>
+            2. O Sistema apresenta o formulário preenchido com os dados atuais.<br>
+            3. O Usuário modifica as informações e salva.<br>
+            4. O Sistema aciona o caso de uso incluído "Editar movimentação", atualiza os dados e exibe MSG009.<br>
+            5. O caso de uso retorna ao passo [P02].<br><br>
+
+            <strong>A03 [P04] Excluir movimentação</strong><br>
+            1. O Usuário seleciona uma movimentação e clica em excluir.<br>
+            2. O Sistema aciona o caso de uso incluído "Excluir movimentação" e sua respectiva inclusão "Confirmar exclusão", exibindo a MSG003.<br>
+            3. O Usuário confirma.<br>
+            4. O Sistema remove a movimentação e exibe MSG010.<br>
+            5. O caso de uso retorna ao passo [P02].
+          </td>
+        </tr>
+        <tr>
+          <td style="text-align:left"><strong>Exceções</strong></td>
+          <td style="text-align:left">
+            <strong>E01 [A01.3 ou A02.3] – Ausência de dados obrigatórios</strong><br>
+            1. O Sistema exibe a MSG007 (Dados obrigatórios não informados).<br>
+            2. Retorna ao respectivo passo de preenchimento do formulário.
+          </td>
+        </tr>
+        <tr>
+          <td style="text-align:left"><strong>Pós-Condição</strong></td>
+          <td style="text-align:left">Movimentação financeira criada, alterada ou removida da base de dados com sucesso.</td>
+        </tr>
+        <tr>
+          <td style="text-align:left"><strong>Requisitos</strong></td>
+          <td style="text-align:left">RF2, RF3, RNF-DES01</td>
+        </tr>
+        <tr>
+          <td style="text-align:left"><strong>Casos de Uso Incluídos</strong></td>
+          <td style="text-align:left">Criar movimentação, Editar movimentação, Excluir movimentação, Confirmar exclusão</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <hr>
+
+    <!-- UC03 -->
+    <h2>ESPECIFICAÇÃO FUNCIONAL</h2>
+    <h3>UC03 - Gerenciar Categorias de Gastos</h3>
+
+    <table class="table table-bordered">
+      <tbody>
+        <tr>
+          <td style="text-align:left; width: 20%;"><strong>Atores</strong></td>
+          <td style="text-align:left">Usuário</td>
+        </tr>
+        <tr>
+          <td style="text-align:left"><strong>Pré-Condição</strong></td>
+          <td style="text-align:left">O Usuário deve estar autenticado no sistema.</td>
+        </tr>
+        <tr>
+          <td style="text-align:left"><strong>Fluxo Principal</strong></td>
+          <td style="text-align:left">
+            <strong>P01.</strong> O Usuário acessa o módulo de Gestão de Categorias.<br>
+            <strong>P02.</strong> O Sistema lista as categorias personalizadas do Usuário.<br>
+            <strong>P03.</strong> O Sistema exibe as opções de criar, editar ou excluir categorias.<br>
+            <strong>P04.</strong> O Usuário escolhe realizar uma ação listada nos fluxos alternativos ou sair.<br>
+            <strong>P05.</strong> O caso de uso termina.
+          </td>
+        </tr>
+        <tr>
+          <td style="text-align:left"><strong>Fluxo Alternativos</strong></td>
+          <td style="text-align:left">
+            <strong>A01 [P04] Criar categoria</strong><br>
+            1. O Usuário seleciona a opção de criar categoria.<br>
+            2. O Sistema apresenta um campo para inserção do nome da categoria.<br>
+            3. O Usuário preenche e salva.<br>
+            4. O Sistema aciona o caso de uso incluído "Criar categoria", salva o registro e exibe MSG011.<br>
+            5. O caso de uso retorna ao passo [P02].<br><br>
+
+            <strong>A02 [P04] Editar categoria</strong><br>
+            1. O Usuário seleciona uma categoria e clica em editar.<br>
+            2. O Sistema permite a edição do nome da categoria.<br>
+            3. O Usuário altera a categoria e salva.<br>
+            4. O Sistema aciona o caso de uso incluído "Editar categoria", atualiza o registro e exibe MSG012.<br>
+            5. O caso de uso retorna ao passo [P02].<br><br>
+
+            <strong>A03 [P04] Excluir categoria</strong><br>
+            1. O Usuário seleciona uma categoria e clica em excluir.<br>
+            2. O Sistema aciona o caso de uso incluído "Excluir categoria" e a respectiva inclusão "Confirmar exclusão", exibindo a MSG003.<br>
+            3. O Usuário confirma a ação.<br>
+            4. O Sistema remove a categoria e exibe MSG013.<br>
+            5. O caso de uso retorna ao passo [P02].
+          </td>
+        </tr>
+        <tr>
+          <td style="text-align:left"><strong>Exceções</strong></td>
+          <td style="text-align:left">
+            <strong>E01 [A01.3 ou A02.3] – Nome da categoria vazio</strong><br>
+            1. O Sistema exibe a MSG007 (Dados obrigatórios não informados).<br>
+            2. Retorna à etapa de preenchimento.
+          </td>
+        </tr>
+        <tr>
+          <td style="text-align:left"><strong>Requisitos</strong></td>
+          <td style="text-align:left">RF4</td>
+        </tr>
+        <tr>
+          <td style="text-align:left"><strong>Casos de Uso Incluídos</strong></td>
+          <td style="text-align:left">Criar categoria, Editar categoria, Excluir categoria, Confirmar exclusão</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <hr>
+
+    <!-- UC04 -->
+    <h2>ESPECIFICAÇÃO FUNCIONAL</h2>
+    <h3>UC04 - Visualizar e Organizar Dashboard</h3>
+
+    <table class="table table-bordered">
+      <tbody>
+        <tr>
+          <td style="text-align:left; width: 20%;"><strong>Atores</strong></td>
+          <td style="text-align:left">Usuário</td>
+        </tr>
+        <tr>
+          <td style="text-align:left"><strong>Pré-Condição</strong></td>
+          <td style="text-align:left">O Usuário deve estar autenticado e possuir registros financeiros inseridos.</td>
+        </tr>
+        <tr>
+          <td style="text-align:left"><strong>Fluxo Principal</strong></td>
+          <td style="text-align:left">
+            <strong>P01.</strong> O Usuário acessa o Dashboard (página inicial do sistema pós-login).<br>
+            <strong>P02.</strong> O Sistema aciona automaticamente as inclusões "Visualizar histórico em linhas/colunas" e "Visualizar cards estilo Kanban", carregando os dados na tela.<br>
+            <strong>P03.</strong> O Sistema exibe os controles de filtros e de alternância de visualização.<br>
+            <strong>P04.</strong> O Usuário analisa as informações, escolhe interagir com filtros (fluxos alternativos) ou encerra a visualização.<br>
+            <strong>P05.</strong> O caso de uso termina.
+          </td>
+        </tr>
+        <tr>
+          <td style="text-align:left"><strong>Fluxo Alternativos</strong></td>
+          <td style="text-align:left">
+            <strong>A01 [P04] Alternar forma de visualização</strong><br>
+            1. O Usuário clica na opção para alterar entre Kanban e Tabela (Extensão).<br>
+            2. O Sistema reorganiza a interface conforme o formato escolhido.<br>
+            3. Retorna ao passo [P04].<br><br>
+
+            <strong>A02 [P04] Filtrar movimentações</strong><br>
+            1. O Usuário interage com os filtros disponíveis (por data, tipo, categoria, etc) (Extensão).<br>
+            2. O Sistema atualiza os dados exibidos, respeitando os parâmetros do filtro.<br>
+            3. Retorna ao passo [P04].
+          </td>
+        </tr>
+        <tr>
+          <td style="text-align:left"><strong>Exceções</strong></td>
+          <td style="text-align:left">
+            <strong>E01 [A02.2] – Nenhum registro encontrado</strong><br>
+            1. O Sistema não encontra movimentações para o filtro aplicado e exibe MSG014.<br>
+            2. Retorna ao passo [P04].
+          </td>
+        </tr>
+        <tr>
+          <td style="text-align:left"><strong>Requisitos</strong></td>
+          <td style="text-align:left">RF5, RF6, RF7, RNF-ACE04</td>
+        </tr>
+        <tr>
+          <td style="text-align:left"><strong>Casos de Uso Incluídos</strong></td>
+          <td style="text-align:left">Visualizar cards estilo Kanban, Visualizar histórico em linhas/colunas</td>
+        </tr>
+        <tr>
+          <td style="text-align:left"><strong>Casos de Uso Estendidos</strong></td>
+          <td style="text-align:left">Alternar forma de visualização, Filtrar movimentações</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <hr>
+
+    <!-- UC05 -->
+    <h2>ESPECIFICAÇÃO FUNCIONAL</h2>
+    <h3>UC05 - Extrair Informações e Relatórios</h3>
+
+    <table class="table table-bordered">
+      <tbody>
+        <tr>
+          <td style="text-align:left; width: 20%;"><strong>Atores</strong></td>
+          <td style="text-align:left">Usuário</td>
+        </tr>
+        <tr>
+          <td style="text-align:left"><strong>Pré-Condição</strong></td>
+          <td style="text-align:left">O Usuário deve estar autenticado e possuir registros financeiros válidos no período desejado.</td>
+        </tr>
+        <tr>
+          <td style="text-align:left"><strong>Fluxo Principal</strong></td>
+          <td style="text-align:left">
+            <strong>P01.</strong> O Usuário acessa o módulo de relatórios.<br>
+            <strong>P02.</strong> O Sistema aciona a inclusão "Selecionar período" solicitando a definição (semanal, mensal, anual).<br>
+            <strong>P03.</strong> O Usuário informa o período desejado.<br>
+            <strong>P04.</strong> O Sistema aciona a inclusão "Gerar relatório gráfico" processando os dados e os exibe em tela.<br>
+            <strong>P05.</strong> O Usuário opta por exportar o relatório (fluxo alternativo) ou conclui a operação.<br>
+            <strong>P06.</strong> O caso de uso termina.
+          </td>
+        </tr>
+        <tr>
+          <td style="text-align:left"><strong>Fluxo Alternativos</strong></td>
+          <td style="text-align:left">
+            <strong>A01 [P05] Exportar relatório</strong><br>
+            1. O Usuário clica na opção de exportar o relatório visualizado (Extensão).<br>
+            2. O Sistema aciona a inclusão "Escolher formato (PDF, DOCX, MD)".<br>
+            3. O Usuário seleciona o formato desejado.<br>
+            4. O Sistema processa, baixa o arquivo no dispositivo do usuário e exibe MSG015.<br>
+            5. O caso de uso retorna ao passo [P05].
+          </td>
+        </tr>
+        <tr>
+          <td style="text-align:left"><strong>Exceções</strong></td>
+          <td style="text-align:left">
+            <strong>E01 [P04] – Dados insuficientes para o relatório</strong><br>
+            1. O Sistema identifica falta de dados no período selecionado e exibe MSG016.<br>
+            2. Retorna ao passo [P02].
+          </td>
+        </tr>
+        <tr>
+          <td style="text-align:left"><strong>Requisitos</strong></td>
+          <td style="text-align:left">RF8, RF10, RNF-DES02</td>
+        </tr>
+        <tr>
+          <td style="text-align:left"><strong>Casos de Uso Incluídos</strong></td>
+          <td style="text-align:left">Selecionar período, Gerar relatório gráfico, Escolher formato (PDF, DOCX, MD)</td>
+        </tr>
+        <tr>
+          <td style="text-align:left"><strong>Casos de Uso Estendidos</strong></td>
+          <td style="text-align:left">Exportar relatório</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <hr>
+    
+    <h3>Listagem de Mensagens</h3>
+    <table class="table table-bordered table-striped">
+      <thead>
+        <tr>
+          <th style="text-align:center; width: 15%;">Código</th>
+          <th style="text-align:left">Mensagem / Notificação</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td class="text-center">MSG001</td><td>Cadastro realizado com sucesso.</td></tr>
+        <tr><td class="text-center">MSG002</td><td>Instruções de recuperação foram enviadas ao seu e-mail.</td></tr>
+        <tr><td class="text-center">MSG003</td><td>Confirma a exclusão deste item/conta? Esta ação não poderá ser desfeita.</td></tr>
+        <tr><td class="text-center">MSG004</td><td>Conta e dados excluídos definitivamente com sucesso.</td></tr>
+        <tr><td class="text-center">MSG005</td><td>O e-mail informado já encontra-se cadastrado no sistema.</td></tr>
+        <tr><td class="text-center">MSG006</td><td>Credenciais inválidas. Verifique seu e-mail e senha.</td></tr>
+        <tr><td class="text-center">MSG007</td><td>Dados obrigatórios não informados. Por favor, preencha todos os campos requeridos.</td></tr>
+        <tr><td class="text-center">MSG008</td><td>Movimentação financeira criada com sucesso.</td></tr>
+        <tr><td class="text-center">MSG009</td><td>Movimentação financeira atualizada com sucesso.</td></tr>
+        <tr><td class="text-center">MSG010</td><td>Movimentação financeira excluída com sucesso.</td></tr>
+        <tr><td class="text-center">MSG011</td><td>Categoria criada com sucesso.</td></tr>
+        <tr><td class="text-center">MSG012</td><td>Categoria atualizada com sucesso.</td></tr>
+        <tr><td class="text-center">MSG013</td><td>Categoria excluída com sucesso.</td></tr>
+        <tr><td class="text-center">MSG014</td><td>Nenhum registro encontrado para os filtros selecionados.</td></tr>
+        <tr><td class="text-center">MSG015</td><td>Relatório exportado com sucesso.</td></tr>
+        <tr><td class="text-center">MSG016</td><td>Não há dados suficientes no período selecionado para gerar o relatório.</td></tr>
+      </tbody>
+    </table>
+
+  </div>
+</body>
+</html>
+```eof

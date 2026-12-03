@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="utf-8">
+<title>FiGer - Especificação Funcional</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.1.10/require.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/2.0.3/jquery.min.js"></script>
+<style type="text/css">
+    /*! Twitter Bootstrap v3.3.7 */
+    html { font-family: sans-serif; -ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%; }
+    body { margin: 0; font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 13px; line-height: 1.42857143; color: #000; background-color: #fff; padding: 20px;}
+    table { border-collapse: collapse; border-spacing: 0; width: 100%; max-width: 100%; margin-bottom: 18px; background-color: transparent; }
+    th { text-align: left; }
+    .table > thead > tr > th, .table > tbody > tr > th, .table > tfoot > tr > th, .table > thead > tr > td, .table > tbody > tr > td, .table > tfoot > tr > td { padding: 8px; line-height: 1.42857143; vertical-align: top; border-top: 1px solid #ddd; }
+    .table > thead > tr > th { vertical-align: bottom; border-bottom: 2px solid #ddd; background-color: #f9f9f9;}
+    .table-bordered { border: 1px solid #ddd; }
+    .table-bordered > thead > tr > th, .table-bordered > tbody > tr > th, .table-bordered > tfoot > tr > th, .table-bordered > thead > tr > td, .table-bordered > tbody > tr > td, .table-bordered > tfoot > tr > td { border: 1px solid #ddd; }
+    .table-striped > tbody > tr:nth-of-type(odd) { background-color: #f9f9f9; }
+    h1, h2, h3 { font-family: inherit; font-weight: 500; line-height: 1.1; color: inherit; }
+    h1 { font-size: 33px; margin-top: 18px; margin-bottom: 9px; }
+    h2 { font-size: 27px; margin-top: 18px; margin-bottom: 9px; border-bottom: 1px solid #eeeeee; padding-bottom: 8px;}
+    h3 { font-size: 23px; margin-top: 18px; margin-bottom: 9px; }
+    hr { margin-top: 18px; margin-bottom: 18px; border: 0; border-top: 1px solid #eeeeee; }
+    .container { margin-right: auto; margin-left: auto; padding-left: 15px; padding-right: 15px; max-width: 940px; }
+    .text-center { text-align: center; }
+</style>
+</head>
+<body>
+  <div class="container">
+
+    <h1>FiGer - Sistema de Gestão Financeira</h1>
+    <p><strong>Projeto:</strong> FiGer - Plataforma de gestão financeira dinâmica<br>
+    <strong>Equipe:</strong> Camily Beatriz, Carlos Eduardo, Gabriela Cavenatti, Matheus Casaro, Jônatas Junio</p>
+
+    <table class="table table-bordered table-striped">
+      <thead><tr><th>Nome Completo</th><th>Data Criação</th><th>Data Revisão</th><th>Descrição</th></tr></thead>
+      <tbody><tr><td>Camily Beatriz<br>Carlos Eduardo<br>Gabriela Cavenatti<br>Matheus Casaro<br>Jônatas Junio</td><td>29-10-2026</td><td>03-12-2026</td><td>Especificações alinhadas ao projeto semestral.</td></tr></tbody>
+    </table>
+    <hr>
+
+    <!-- UC 001 -->
+    <h2>ESPECIFICAÇÃO FUNCIONAL</h2>
+    <h3>UC 001 - Manter Conta de Usuário</h3>
+    <h3>Descrição Resumida do Caso de Uso</h3>
+    <p>Este caso de uso tem por objetivo descrever as funcionalidades pertinentes ao gerenciamento da conta do usuário no FiGer, tendo como fluxo principal o cadastro da conta e como fluxos alternativos o login, a recuperação de senha, a atualização dos dados e a exclusão definitiva da conta e dos dados.</p>
+    <table class="table table-bordered">
+      <tbody>
+        <tr><td style="width:20%"><strong>Atores</strong></td><td>Usuário.</td></tr>
+        <tr><td style="width:20%"><strong>Pré-Condição</strong></td><td>O Usuário deve ter acesso à internet e acessar a página inicial do FiGer.</td></tr>
+        <tr><td style="width:20%"><strong>Fluxo Principal</strong></td><td><strong>P01.</strong> O Usuário acessa a Interface001 (Login) e seleciona a opção de criar uma conta.<br>
+<strong>P02.</strong> O Sistema apresenta a Interface002 (Cadastro), solicitando nome, e-mail, senha e confirmação da senha.<br>
+<strong>P03.</strong> O Usuário preenche os dados e solicita a criação da conta.<br>
+<strong>P04.</strong> O Sistema valida as informações, registra o Usuário com a senha em hash e cria as categorias padrão.<br>
+<strong>P05.</strong> O Sistema autentica o Usuário e o direciona à Interface004 (Dashboard).<br>
+<strong>P06.</strong> O caso de uso termina.</td></tr>
+        <tr><td style="width:20%"><strong>Fluxos Alternativos</strong></td><td><strong>A01 [P01] - Realizar login</strong><br>
+1. O Usuário informa e-mail e senha na Interface001.<br>
+2. O Sistema valida as credenciais.<br>
+3. O Sistema inicia a sessão e direciona o Usuário à Interface004.<br>
+4. O caso de uso termina.<br><br>
+<strong>A02 [A01.1] - Recuperar senha</strong><br>
+1. O Usuário seleciona a opção “Esqueceu a senha?”.<br>
+2. O Sistema apresenta a Interface003 (Recuperar senha) e solicita o e-mail.<br>
+3. O Usuário informa o e-mail.<br>
+4. O Sistema exibe a mensagem MSG006 e, se a conta existir, envia um link de redefinição.<br>
+5. O Usuário acessa o link e informa a nova senha.<br>
+6. O Sistema troca a senha, invalida o link e exibe a mensagem MSG008.<br>
+7. O caso de uso continua a execução no passo [A01.1].<br><br>
+<strong>A03 [P05] - Atualizar dados da conta</strong><br>
+1. O Usuário acessa a Interface011 (Minha conta).<br>
+2. O Usuário altera nome e e-mail ou informa a senha atual e a nova senha.<br>
+3. O Sistema valida e registra as alterações, exibindo a mensagem MSG011.<br>
+4. O caso de uso termina.<br><br>
+<strong>A04 [P05] - Excluir conta e dados definitivamente</strong><br>
+1. O Usuário seleciona a opção “Excluir conta” na Interface011.<br>
+2. O Sistema solicita a digitação da palavra EXCLUIR e da senha atual.<br>
+3. O Usuário confirma a exclusão.<br>
+4. O Sistema remove todos os registros do Usuário, exibe a mensagem MSG010 e encerra a sessão.<br>
+5. O caso de uso termina.</td></tr>
+        <tr><td style="width:20%"><strong>Exceções</strong></td><td><strong>E01 [P04] - E-mail já cadastrado</strong><br>
+1. O Sistema exibe a mensagem MSG003.<br>
+2. Retorna ao passo [P02].<br><br>
+<strong>E02 [P04] - Dados obrigatórios ausentes ou inválidos</strong><br>
+1. O Sistema exibe a mensagem MSG001, MSG002, MSG004 ou MSG012, conforme o campo.<br>
+2. Retorna ao passo [P02].<br><br>
+<strong>E03 [A01.2] - Credenciais inválidas</strong><br>
+1. O Sistema exibe a mensagem MSG005.<br>
+2. Retorna ao passo [A01.1].<br><br>
+<strong>E04 [A02.5] - Link inválido ou expirado</strong><br>
+1. O Sistema exibe a mensagem MSG007.<br>
+2. Retorna ao passo [A02.1].<br><br>
+<strong>E05 [A04.3] - Senha incorreta na exclusão</strong><br>
+1. O Sistema exibe a mensagem MSG009 e não exclui a conta.<br>
+2. Retorna ao passo [A04.2].</td></tr>
+        <tr><td style="width:20%"><strong>Pós-Condição</strong></td><td>Conta criada, acessada, recuperada, atualizada ou excluída.</td></tr>
+        <tr><td style="width:20%"><strong>Produtos Gerados</strong></td><td>Não se aplica.</td></tr>
+        <tr><td style="width:20%"><strong>Requisitos</strong></td><td>RF1, RNF-SEG02, RNF-SEG04, RNF-SEG05.</td></tr>
+        <tr><td style="width:20%"><strong>Regras de Negócio</strong></td><td>RGN-01, RGN-02, RGN-03, RGN-04, RGN-05, RGN-06, RGN-12.</td></tr>
+        <tr><td style="width:20%"><strong>Casos de Uso Incluídos</strong></td><td>Validar credenciais.</td></tr>
+        <tr><td style="width:20%"><strong>Casos de Uso Estendidos</strong></td><td>Recuperar senha, Excluir conta e dados definitivamente.</td></tr>
+        <tr><td style="width:20%"><strong>Listagem de Mensagens</strong></td><td>MSG001: Informe seu nome.<br>MSG002: Informe um e-mail válido.<br>MSG003: Já existe uma conta com esse e-mail.<br>MSG004: A senha precisa ter pelo menos 8 caracteres.<br>MSG005: E-mail ou senha incorretos.<br>MSG006: Se existir uma conta com esse e-mail, enviaremos um link para redefinir a senha.<br>MSG007: Este link é inválido ou expirou. Peça um novo.<br>MSG008: Senha redefinida com sucesso.<br>MSG009: Senha incorreta. A conta não foi excluída.<br>MSG010: Conta excluída com sucesso.<br>MSG011: Dados atualizados com sucesso.<br>MSG012: As senhas não são iguais.</td></tr>
+        <tr><td style="width:20%"><strong>Interfaces</strong></td><td>Interface001: Login (Figura 11) do projeto semestral<br>Interface002: Cadastro (Figura 12) do projeto semestral<br>Interface003: Recuperar senha (Figura 13) do projeto semestral<br>Interface004: Dashboard (Figura 14) do projeto semestral<br>Interface011: Minha conta (Figura 20) do projeto semestral</td></tr>
+      </tbody>
+    </table>
+    <hr>
+
+    <!-- UC 002 -->
+    <h2>ESPECIFICAÇÃO FUNCIONAL</h2>
+    <h3>UC 002 - Realizar Movimentações</h3>
+    <h3>Descrição Resumida do Caso de Uso</h3>
+    <p>Este caso de uso descreve os processos de criação e exclusão de movimentações financeiras (entradas ou saídas) pelo usuário, incluindo o registro sem conexão com a internet.</p>
+    <table class="table table-bordered">
+      <tbody>
+        <tr><td style="width:20%"><strong>Atores</strong></td><td>Usuário.</td></tr>
+        <tr><td style="width:20%"><strong>Pré-Condição</strong></td><td>O Usuário deve estar autenticado no sistema.</td></tr>
+        <tr><td style="width:20%"><strong>Fluxo Principal</strong></td><td><strong>P01.</strong> O Usuário acessa a Interface004 (Dashboard).<br>
+<strong>P02.</strong> O Sistema apresenta as movimentações registradas, da mais recente para a mais antiga.<br>
+<strong>P03.</strong> O Sistema exibe as opções disponíveis: nova movimentação, excluir movimentação ou sair.<br>
+<strong>P04.</strong> O Usuário seleciona a opção sair.<br>
+<strong>P05.</strong> O caso de uso termina.</td></tr>
+        <tr><td style="width:20%"><strong>Fluxos Alternativos</strong></td><td><strong>A01 [P03] - Criar movimentação</strong><br>
+1. O Usuário seleciona “Nova movimentação” ou o atalho do aplicativo instalado.<br>
+2. O Sistema apresenta a Interface006 (Nova movimentação), solicitando tipo (entrada ou saída), valor, data (sugere a atual), descrição, categoria e forma de pagamento.<br>
+3. O Usuário preenche os dados e salva.<br>
+4. O Sistema valida e registra a movimentação, atualizando a lista e o resumo por categoria.<br>
+5. O caso de uso continua a execução no passo [P02].<br><br>
+<strong>A02 [A01.4] - Registrar sem internet</strong><br>
+1. O Sistema identifica que não há conexão.<br>
+2. O Sistema guarda a movimentação no aparelho, na lista “Aguardando envio”.<br>
+3. Quando a conexão volta, o Sistema envia as pendentes à API, em ordem.<br>
+4. O caso de uso continua a execução no passo [P02].<br><br>
+<strong>A03 [P03] - Excluir movimentação</strong><br>
+1. O Usuário seleciona uma movimentação e clica em Excluir.<br>
+2. O Sistema exibe a mensagem MSG004.<br>
+3. O Usuário confirma a exclusão.<br>
+4. O Sistema remove a movimentação e atualiza a lista.<br>
+5. O caso de uso continua a execução no passo [P02].</td></tr>
+        <tr><td style="width:20%"><strong>Exceções</strong></td><td><strong>E01 [A01.4] - Valor inválido</strong><br>
+1. O Sistema exibe a mensagem MSG001.<br>
+2. Retorna ao passo [A01.2].<br><br>
+<strong>E02 [A01.4] - Categoria inválida</strong><br>
+1. O Sistema exibe a mensagem MSG002.<br>
+2. Retorna ao passo [A01.2].<br><br>
+<strong>E03 [A01.4] - Data inválida</strong><br>
+1. O Sistema exibe a mensagem MSG003.<br>
+2. Retorna ao passo [A01.2].<br><br>
+<strong>E04 [A02.3] - Pendente recusada pela API</strong><br>
+1. O Sistema marca a movimentação pendente com o erro recebido (por exemplo, categoria excluída).<br>
+2. O Usuário pode descartá-la e o caso de uso continua no passo [P02].<br><br>
+<strong>E05 [A03.4] - Movimentação não localizada</strong><br>
+1. O Sistema exibe a mensagem MSG005.<br>
+2. Retorna ao passo [P02].</td></tr>
+        <tr><td style="width:20%"><strong>Pós-Condição</strong></td><td>Movimentação registrada no banco de dados, guardada para envio posterior ou excluída.</td></tr>
+        <tr><td style="width:20%"><strong>Produtos Gerados</strong></td><td>Não se aplica.</td></tr>
+        <tr><td style="width:20%"><strong>Requisitos</strong></td><td>RF2, RF3, RF9, RNF-DES01, RNF-USA01, RNF-USA02, RNF-USA03, RNF-USA06.</td></tr>
+        <tr><td style="width:20%"><strong>Regras de Negócio</strong></td><td>RGN-07, RGN-08, RGN-09, RGN-13.</td></tr>
+        <tr><td style="width:20%"><strong>Casos de Uso Incluídos</strong></td><td>Criar movimentação, Excluir movimentação, Confirmar exclusão.</td></tr>
+        <tr><td style="width:20%"><strong>Casos de Uso Estendidos</strong></td><td>Registrar sem internet.</td></tr>
+        <tr><td style="width:20%"><strong>Listagem de Mensagens</strong></td><td>MSG001: O valor precisa ser maior que zero.<br>MSG002: Escolha uma categoria válida.<br>MSG003: Data inválida. Use o formato aaaa-mm-dd.<br>MSG004: Tem certeza que deseja apagar este registro?<br>MSG005: Movimentação não encontrada.</td></tr>
+        <tr><td style="width:20%"><strong>Interfaces</strong></td><td>Interface004: Dashboard (Figura 14) do projeto semestral<br>Interface006: Nova movimentação (Figura 16) do projeto semestral</td></tr>
+      </tbody>
+    </table>
+    <hr>
+
+    <!-- UC 003 -->
+    <h2>ESPECIFICAÇÃO FUNCIONAL</h2>
+    <h3>UC 003 - Criar Categorias de Gastos</h3>
+    <h3>Descrição Resumida do Caso de Uso</h3>
+    <p>Este caso de uso descreve a funcionalidade em que o usuário cria, edita ou exclui categorias personalizadas (ex.: Comida, Transporte) para organizar suas despesas e receitas.</p>
+    <table class="table table-bordered">
+      <tbody>
+        <tr><td style="width:20%"><strong>Atores</strong></td><td>Usuário.</td></tr>
+        <tr><td style="width:20%"><strong>Pré-Condição</strong></td><td>O Usuário deve estar autenticado no sistema.</td></tr>
+        <tr><td style="width:20%"><strong>Fluxo Principal</strong></td><td><strong>P01.</strong> O Usuário acessa a Interface007 (Categorias).<br>
+<strong>P02.</strong> O Sistema lista as categorias do Usuário, com a quantidade de movimentações do mês em cada uma.<br>
+<strong>P03.</strong> O Sistema exibe as opções de criar, editar ou excluir categorias.<br>
+<strong>P04.</strong> O Usuário seleciona a opção sair.<br>
+<strong>P05.</strong> O caso de uso termina.</td></tr>
+        <tr><td style="width:20%"><strong>Fluxos Alternativos</strong></td><td><strong>A01 [P03] - Criar categoria</strong><br>
+1. O Usuário seleciona “Nova categoria”.<br>
+2. O Sistema apresenta a Interface008 (Nova categoria), solicitando nome e cor.<br>
+3. O Usuário preenche e salva.<br>
+4. O Sistema valida e registra a categoria.<br>
+5. O caso de uso continua a execução no passo [P02].<br><br>
+<strong>A02 [P03] - Editar categoria</strong><br>
+1. O Usuário seleciona uma categoria e clica em Editar.<br>
+2. O Sistema apresenta o formulário preenchido com nome e cor atuais.<br>
+3. O Usuário altera os dados e salva.<br>
+4. O Sistema registra as alterações; as movimentações continuam ligadas à categoria.<br>
+5. O caso de uso continua a execução no passo [P02].<br><br>
+<strong>A03 [P03] - Excluir categoria</strong><br>
+1. O Usuário seleciona uma categoria e clica em Excluir.<br>
+2. O Sistema solicita a confirmação da exclusão.<br>
+3. O Usuário confirma.<br>
+4. O Sistema remove a categoria.<br>
+5. O caso de uso continua a execução no passo [P02].</td></tr>
+        <tr><td style="width:20%"><strong>Exceções</strong></td><td><strong>E01 [A01.4 ou A02.4] - Nome da categoria vazio</strong><br>
+1. O Sistema exibe a mensagem MSG001.<br>
+2. Retorna à etapa de preenchimento.<br><br>
+<strong>E02 [A01.4 ou A02.4] - Nome já existente</strong><br>
+1. O Sistema exibe a mensagem MSG002.<br>
+2. Retorna à etapa de preenchimento.<br><br>
+<strong>E03 [A01.4 ou A02.4] - Cor inválida</strong><br>
+1. O Sistema exibe a mensagem MSG003.<br>
+2. Retorna à etapa de preenchimento.<br><br>
+<strong>E04 [A03.4] - Categoria em uso</strong><br>
+1. O Sistema exibe a mensagem MSG004 e não exclui a categoria.<br>
+2. Retorna ao passo [P02].</td></tr>
+        <tr><td style="width:20%"><strong>Pós-Condição</strong></td><td>Categoria criada, alterada ou removida para o Usuário autenticado.</td></tr>
+        <tr><td style="width:20%"><strong>Produtos Gerados</strong></td><td>Não se aplica.</td></tr>
+        <tr><td style="width:20%"><strong>Requisitos</strong></td><td>RF4, RNF-USA02, RNF-USA03, RNF-USA04.</td></tr>
+        <tr><td style="width:20%"><strong>Regras de Negócio</strong></td><td>RGN-10, RGN-11, RGN-12, RGN-13.</td></tr>
+        <tr><td style="width:20%"><strong>Casos de Uso Incluídos</strong></td><td>Criar categoria, Editar categoria, Excluir categoria, Confirmar exclusão.</td></tr>
+        <tr><td style="width:20%"><strong>Casos de Uso Estendidos</strong></td><td>Não se aplica.</td></tr>
+        <tr><td style="width:20%"><strong>Listagem de Mensagens</strong></td><td>MSG001: Informe um nome para a categoria.<br>MSG002: Já existe uma categoria com esse nome.<br>MSG003: Cor inválida. Use o formato #RRGGBB.<br>MSG004: Não é possível apagar: há N movimentações usando essa categoria.</td></tr>
+        <tr><td style="width:20%"><strong>Interfaces</strong></td><td>Interface007: Categorias (Figura 17) do projeto semestral<br>Interface008: Nova categoria (Figura 18) do projeto semestral</td></tr>
+      </tbody>
+    </table>
+    <hr>
+
+    <!-- UC 004 -->
+    <h2>ESPECIFICAÇÃO FUNCIONAL</h2>
+    <h3>UC 004 - Visualizar e Organizar Dashboard</h3>
+    <h3>Descrição Resumida do Caso de Uso</h3>
+    <p>Este caso de uso trata da visão principal do sistema, permitindo que o usuário visualize suas finanças em tabela ou em cartões no estilo Kanban, aplicando filtros.</p>
+    <table class="table table-bordered">
+      <tbody>
+        <tr><td style="width:20%"><strong>Atores</strong></td><td>Usuário.</td></tr>
+        <tr><td style="width:20%"><strong>Pré-Condição</strong></td><td>O Usuário deve estar autenticado e, para que existam dados a apresentar, possuir movimentações cadastradas.</td></tr>
+        <tr><td style="width:20%"><strong>Fluxo Principal</strong></td><td><strong>P01.</strong> O Usuário acessa a Interface004 (Dashboard), página inicial após o login.<br>
+<strong>P02.</strong> O Sistema apresenta os cartões de gastos por categoria, com total, percentual e quantidade de movimentações.<br>
+<strong>P03.</strong> O Sistema apresenta as movimentações em linhas e colunas (visão padrão).<br>
+<strong>P04.</strong> O Sistema exibe os controles de filtro e de alternância de visualização.<br>
+<strong>P05.</strong> O Usuário analisa as informações ou encerra a visualização.<br>
+<strong>P06.</strong> O caso de uso termina.</td></tr>
+        <tr><td style="width:20%"><strong>Fluxos Alternativos</strong></td><td><strong>A01 [P05] - Alternar forma de visualização</strong><br>
+1. O Usuário seleciona a opção Tabela ou Kanban.<br>
+2. O Sistema reorganiza a lista no formato escolhido (Interface005).<br>
+3. Retorna ao passo [P05].<br><br>
+<strong>A02 [P05] - Filtrar movimentações</strong><br>
+1. O Usuário informa uma descrição e/ou escolhe tipo e categoria.<br>
+2. O Sistema atualiza a lista, respeitando os filtros.<br>
+3. Retorna ao passo [P05].<br><br>
+<strong>A03 [A01.2] - Agrupar cartões</strong><br>
+1. Na visão Kanban, o Usuário escolhe agrupar por categoria ou por tipo.<br>
+2. O Sistema reorganiza as colunas.<br>
+3. Retorna ao passo [P05].</td></tr>
+        <tr><td style="width:20%"><strong>Exceções</strong></td><td><strong>E01 [A02.2] - Nenhum registro encontrado</strong><br>
+1. O Sistema exibe a mensagem MSG001.<br>
+2. Retorna ao passo [P05].</td></tr>
+        <tr><td style="width:20%"><strong>Pós-Condição</strong></td><td>Movimentações apresentadas no formato e com os filtros escolhidos.</td></tr>
+        <tr><td style="width:20%"><strong>Produtos Gerados</strong></td><td>Não se aplica.</td></tr>
+        <tr><td style="width:20%"><strong>Requisitos</strong></td><td>RF5, RF6, RF7, RNF-ACE01 a RNF-ACE04, RNF-USA04.</td></tr>
+        <tr><td style="width:20%"><strong>Regras de Negócio</strong></td><td>RGN-13, RGN-14.</td></tr>
+        <tr><td style="width:20%"><strong>Casos de Uso Incluídos</strong></td><td>Visualizar histórico em linhas e colunas, Visualizar cartões estilo Kanban.</td></tr>
+        <tr><td style="width:20%"><strong>Casos de Uso Estendidos</strong></td><td>Alternar forma de visualização, Filtrar movimentações.</td></tr>
+        <tr><td style="width:20%"><strong>Listagem de Mensagens</strong></td><td>MSG001: Nenhuma movimentação encontrada para esses filtros.</td></tr>
+        <tr><td style="width:20%"><strong>Interfaces</strong></td><td>Interface004: Dashboard (Figura 14) do projeto semestral<br>Interface005: Visão Kanban (Figura 15) do projeto semestral<br>Interface012: Dashboard no celular (Figura 21) do projeto semestral</td></tr>
+      </tbody>
+    </table>
+    <hr>
+
+    <!-- UC 005 -->
+    <h2>ESPECIFICAÇÃO FUNCIONAL</h2>
+    <h3>UC 005 - Extrair Informações e Relatórios</h3>
+    <h3>Descrição Resumida do Caso de Uso</h3>
+    <p>Este caso de uso abrange a geração de relatórios gráficos e a exportação de dados: o usuário define o período desejado e o sistema consolida as informações em tela e em arquivo.</p>
+    <table class="table table-bordered">
+      <tbody>
+        <tr><td style="width:20%"><strong>Atores</strong></td><td>Usuário.</td></tr>
+        <tr><td style="width:20%"><strong>Pré-Condição</strong></td><td>O Usuário deve estar autenticado e possuir movimentações no período desejado.</td></tr>
+        <tr><td style="width:20%"><strong>Fluxo Principal</strong></td><td><strong>P01.</strong> O Usuário acessa a Interface010 (Relatórios).<br>
+<strong>P02.</strong> O Sistema seleciona o mês atual e apresenta saldo, entradas, saídas, a comparação com o período anterior e os gráficos de movimentações e de gastos por categoria.<br>
+<strong>P03.</strong> O Usuário escolhe o tipo de período (semana, mês ou ano) e navega entre os períodos.<br>
+<strong>P04.</strong> O Sistema atualiza os indicadores e os gráficos.<br>
+<strong>P05.</strong> O Usuário opta por exportar os dados ou conclui a operação.<br>
+<strong>P06.</strong> O caso de uso termina.</td></tr>
+        <tr><td style="width:20%"><strong>Fluxos Alternativos</strong></td><td><strong>A01 [P05] - Exportar relatório</strong><br>
+1. O Usuário seleciona a opção de exportar.<br>
+2. O Sistema gera um arquivo com as movimentações do período e faz o download no dispositivo.<br>
+3. Retorna ao passo [P05].</td></tr>
+        <tr><td style="width:20%"><strong>Exceções</strong></td><td><strong>E01 [P02 ou P04] - Período sem movimentações</strong><br>
+1. O Sistema exibe a mensagem MSG001 no lugar dos gráficos.<br>
+2. Retorna ao passo [P03].</td></tr>
+        <tr><td style="width:20%"><strong>Pós-Condição</strong></td><td>Dados do período consolidados em tela e, quando solicitado, em arquivo.</td></tr>
+        <tr><td style="width:20%"><strong>Produtos Gerados</strong></td><td>Arquivo com as movimentações do período.</td></tr>
+        <tr><td style="width:20%"><strong>Requisitos</strong></td><td>RF8, RF10, RNF-DES02, RNF-ACE04.</td></tr>
+        <tr><td style="width:20%"><strong>Regras de Negócio</strong></td><td>RGN-13.</td></tr>
+        <tr><td style="width:20%"><strong>Casos de Uso Incluídos</strong></td><td>Selecionar período, Gerar relatório gráfico.</td></tr>
+        <tr><td style="width:20%"><strong>Casos de Uso Estendidos</strong></td><td>Exportar relatório.</td></tr>
+        <tr><td style="width:20%"><strong>Listagem de Mensagens</strong></td><td>MSG001: Nenhuma movimentação neste período.</td></tr>
+        <tr><td style="width:20%"><strong>Interfaces</strong></td><td>Interface010: Relatórios (Figura 19) do projeto semestral</td></tr>
+      </tbody>
+    </table>
+    <hr>
+
+    <h3>Regras de Negócio</h3>
+    <table class="table table-bordered table-striped">
+      <thead><tr><th>Código</th><th>Descrição</th></tr></thead>
+      <tbody>
+        <tr><td style="width:15%">RGN-01</td><td>O e-mail deve ser válido e único no sistema.</td></tr>
+        <tr><td style="width:15%">RGN-02</td><td>O nome é obrigatório e tem no máximo 45 caracteres.</td></tr>
+        <tr><td style="width:15%">RGN-03</td><td>A senha deve ter entre 8 e 128 caracteres e é guardada apenas como hash.</td></tr>
+        <tr><td style="width:15%">RGN-04</td><td>O link de redefinição de senha vale por 30 minutos e pode ser usado uma única vez; um novo pedido invalida os anteriores.</td></tr>
+        <tr><td style="width:15%">RGN-05</td><td>A resposta ao pedido de recuperação é sempre a mesma, exista ou não a conta, para não revelar e-mails cadastrados.</td></tr>
+        <tr><td style="width:15%">RGN-06</td><td>A exclusão da conta exige digitar a palavra EXCLUIR e a senha atual, e remove definitivamente todos os dados do usuário.</td></tr>
+        <tr><td style="width:15%">RGN-07</td><td>Toda movimentação deve ser do tipo entrada ou saída.</td></tr>
+        <tr><td style="width:15%">RGN-08</td><td>O valor deve ser maior que zero; se a data não for informada, é usada a data atual.</td></tr>
+        <tr><td style="width:15%">RGN-09</td><td>A categoria é obrigatória e deve pertencer ao próprio usuário; a forma de pagamento é opcional.</td></tr>
+        <tr><td style="width:15%">RGN-10</td><td>O nome é obrigatório, tem até 30 caracteres e não pode se repetir entre as categorias do mesmo usuário; a cor segue o formato #RRGGBB.</td></tr>
+        <tr><td style="width:15%">RGN-11</td><td>Não é possível excluir uma categoria que tenha movimentações vinculadas.</td></tr>
+        <tr><td style="width:15%">RGN-12</td><td>Toda conta nova recebe as categorias padrão Renda, Comida, Transporte, Moradia, Lazer e Outros.</td></tr>
+        <tr><td style="width:15%">RGN-13</td><td>Cada usuário só visualiza e altera os próprios dados.</td></tr>
+        <tr><td style="width:15%">RGN-14</td><td>A categoria Renda não entra no resumo de gastos por categoria.</td></tr>
+      </tbody>
+    </table>
+
+  </div>
+</body>
+</html>
