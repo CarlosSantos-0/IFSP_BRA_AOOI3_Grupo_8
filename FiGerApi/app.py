@@ -526,11 +526,7 @@ def get_formas_pagamento(usuario):
     return jsonify([f.to_dict() for f in formas]), 200
 
 
-# ---------------------------------------------------------------------------
-# Movimentações (sempre só as do usuário logado)
-# ---------------------------------------------------------------------------
 def categoria_do_usuario(usuario, id_categoria):
-    """Busca a categoria só se ela pertencer ao usuário; senão devolve None."""
     categoria = db.session.get(Categoria, para_inteiro(id_categoria) or 0)
     if categoria is None or categoria.id_usuario != usuario.id_usuario:
         return None
@@ -538,7 +534,6 @@ def categoria_do_usuario(usuario, id_categoria):
 
 
 def validar_movimentacao(dados, usuario):
-    """Devolve (campos, mensagem_de_erro)."""
     dados = dados or {}
 
     tipo = dados.get('tipo')
@@ -612,7 +607,6 @@ def create_movimentacao(usuario):
 def delete_movimentacao(usuario, id):
     movimentacao = db.session.get(Movimentacao, id)
 
-    # Movimentação de outro usuário responde como se não existisse
     if not movimentacao or movimentacao.id_usuario != usuario.id_usuario:
         return erro('Movimentação não encontrada', 404)
 
